@@ -5,6 +5,13 @@ import "./css/Features.css";
 import "./css/Footer.css";  
 import "./css/Showcase.css";
 import "./css/WorkflowSection.css";
+import "./css/Contact.css";
+import "./css/About.css";
+
+
+import { FaMapMarkerAlt } from "react-icons/fa";
+import { FaBullseye, FaUsers, FaLeaf } from "react-icons/fa";
+
 import {
   FaArrowsAltV,
   FaCog,
@@ -22,24 +29,41 @@ import {
   FaComment,
 } from "react-icons/fa";
 
-import { useState } from "react";
+import { useState , useEffect} from "react";
 function App() {
+  const [open, setOpen] = useState(false);
+  const [about, setAbout] = useState(false);
+  function handleContact(){
+    setOpen(open=>!open);
+  }
+  function handleAbout(){
+    setAbout(about=>!about);
+  }
   return (
   <>
-  <Navbar/>
-  <Home/>
-  <Showcase/>
-  <Features/>
-  <WorkflowSection/>
-  <Products/>
+  <Navbar handleContact={handleContact} open={open} handleAbout={handleAbout}/>
+  {
+  open ? (
+    <Contact />
+  ) : about ? (
+    <About />
+  ) : (
+    <>
+      <Home />
+      <Showcase />
+      <Features />
+      <WorkflowSection />
+      <Products />
+    </>
+  )
+}
   <Footer/>
   </>
   );
 }
 
 
-function Navbar() {
-  const [open, setOpen] = useState(false);
+function Navbar({handleContact, open,handleAbout}) {
 
   return (
     <nav className="navbar">
@@ -52,24 +76,15 @@ function Navbar() {
       <ul>
         <li>Home</li>
         <li>Services</li>
-        <li className="dropdown">
-          <p onClick={() => setOpen(!open)} className="drop-btn">
-            Products
-          </p>
-
-          {open && (
-            <div className="dropdown-menu">
-              <div className="dropdown-item">Item1</div>
-              <div className="dropdown-item">Item2</div>
-            </div>
-          )}
+        <li>
+          products
         </li>
 
-        <li>About</li>
+        <li onClick={handleAbout}>About</li>
       </ul>
         </div>
 
-      <button className="contact-btn">Contact</button>
+      <button className="contact-btn" onClick={handleContact}>{open ? "Close" : "Contact Us"}</button>
     </nav>
   );
 }
@@ -82,12 +97,55 @@ function Home() {
         <p>Designed to Move You</p>
 
         <div className="buttons">
-          <button>Explore More</button>
+          <button><a href="#showcase">Explore More</a></button>
         </div>
       </div>
     </div>
   );
 }
+
+
+function Contact() {
+  return (
+    <section className="contact-section">
+      <div className="contact-container">
+
+        {/* Left Side */}
+        <div className="contact-left">
+          <img src="/contact.jpg" alt="contact" />
+
+          <h2>Let’s Talk</h2>
+          <p>
+            Have questions about our ergonomic products or want custom
+            workspace solutions? Reach out and our team will get back to you.
+          </p>
+
+          <div className="contact-info">
+            <p><FaEnvelope /> evolvedesk.in@gmail.com</p>
+            <p><FaPhoneAlt /> +91 9989124466</p>
+            <p><FaMapMarkerAlt /> Hyderabad, Telangana</p>
+          </div>
+        </div>
+
+        {/* Right Side */}
+        <div className="contact-right">
+          <h3>Contact Us</h3>
+
+          <form>
+            <input type="text" placeholder="Your Name" />
+            <input type="tel" placeholder="Phone Number" />
+            <input type="email" placeholder="Email Address" />
+            <textarea placeholder="Your Message"></textarea>
+
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
 
 function Products() {
   const products = [
@@ -119,7 +177,7 @@ function Products() {
   ];
 
   return (
-    <section className="products-section">
+    <section className="products-section" >
       <h2>Explore Our Products</h2>
 
       <div className="products-grid">
@@ -247,7 +305,7 @@ function Showcase() {
   ];
 
   return (
-    <section className="showcase-section">
+    <section className="showcase-section" id="showcase">
       <h2>Engineered for Modern Workspaces</h2>
 
       <div className="showcase-grid">
@@ -392,6 +450,85 @@ function Footer() {
         <div>Copyright © Zevolve</div>
       </div>
     </footer>
+  );
+}
+
+
+function About() {
+  const images = [
+    "/benefits.jpg",
+    "/functionalchair.jpg",
+    "/height.jpg",
+    "/keypad.jpg",
+  ];
+
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const slider = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % images.length);
+    }, 3000);
+
+    return () => clearInterval(slider);
+  }, [images.length]);
+
+  return (
+    <section className="about-page">
+      {/* Hero */}
+      <div className="about-hero">
+        <div className="about-content">
+          <p className="about-tag">ABOUT ZEVOLVE</p>
+          <h1>Designed to Move You</h1>
+          <p>
+            Zevolve creates ergonomic workspaces built for movement,
+            productivity, and long-term well-being.
+          </p>
+        </div>
+      </div>
+
+      {/* Carousel */}
+      <div className="carousel-section">
+        <h2>Inside Zevolve</h2>
+
+        <div className="carousel-container">
+          {images.map((img, index) => (
+            <img
+              key={index}
+              src={img}
+              alt="about"
+              className={index === current ? "slide active" : "slide"}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Cards */}
+      <div className="about-grid">
+        <div className="about-card">
+          <FaBullseye className="about-icon" />
+          <h3>Our Mission</h3>
+          <p>
+            Build healthier workspaces that inspire movement and better posture.
+          </p>
+        </div>
+
+        <div className="about-card">
+          <FaUsers className="about-icon" />
+          <h3>Our Team</h3>
+          <p>
+            A passionate team focused on ergonomic innovation and user comfort.
+          </p>
+        </div>
+
+        <div className="about-card">
+          <FaLeaf className="about-icon" />
+          <h3>Sustainability</h3>
+          <p>
+            Durable materials and thoughtful engineering for long-lasting use.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
