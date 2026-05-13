@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/zevolve/static/css/main.dea3a817.css",
+    "main.js": "/zevolve/static/js/main.37bdd3c3.js",
+    "static/media/homepageimage.jpg": "/zevolve/static/media/homepageimage.3b6d69ce997408c5e240.jpg",
+    "index.html": "/zevolve/index.html",
+    "main.dea3a817.css.map": "/zevolve/static/css/main.dea3a817.css.map",
+    "main.37bdd3c3.js.map": "/zevolve/static/js/main.37bdd3c3.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.dea3a817.css",
+    "static/js/main.37bdd3c3.js"
+  ]
+}
